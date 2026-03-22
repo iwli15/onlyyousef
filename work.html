@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEMEX|محمد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: #0a0a0a; 
+            color: #ffffff; 
+            font-family: 'Almarai', sans-serif; 
+            overflow-x: hidden; 
+            line-height: 1.5; 
+        }
+        
+        .main-nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 12px 8%; 
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .logo { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.3rem; color: #fff; text-decoration: none; }
+        .logo span { color: #ffa211; }
+        .back-btn { color: #888; text-decoration: none; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; transition: 0.3s; }
+        .back-btn:hover { color: #ffa211; }
+
+        .page-hero {
+            height: 45vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; background: radial-gradient(circle at center, rgba(255, 162, 17, 0.08) 0%, #0a0a0a 70%);
+            padding-top: 60px;
+        }
+        .page-hero h1 { font-family: 'Cairo'; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; line-height: 1.1; }
+        .outline-text { color: transparent; -webkit-text-stroke: 1px #ffa211; opacity: 0.8; }
+
+        .section-header { text-align: center; margin-bottom: 35px; padding: 0 5%; }
+        .section-header h2 { font-family: 'Cairo'; font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; }
+        .orange-line { width: 40px; height: 3px; background: #ffa211; margin: 0 auto 15px; border-radius: 10px; }
+        .section-header p { color: #777; font-size: 0.9rem; }
+
+        section { padding: 40px 8%; }
+        .cards-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; max-width: 1100px; margin: 0 auto;
+        }
+        .service-card {
+            background: linear-gradient(145deg, #161616, #0f0f0f);
+            border-radius: 20px; padding: 18px; border: 1px solid rgba(255,255,255,0.05);
+            display: flex; flex-direction: column; transition: 0.4s; height: 100%;
+        }
+        .service-card:hover { transform: translateY(-8px); border-color: rgba(255, 162, 17, 0.4); }
+
+        .img-placeholder {
+            width: 100%; height: 220px; background-size: cover; background-position: center;
+            border-radius: 15px; margin-bottom: 18px; position: relative;
+        }
+
+        .service-card h3 { font-family: 'Cairo'; font-size: 1rem; margin-bottom: 20px; flex-grow: 1; }
+
+        .card-btn {
+            width: 100%; padding: 12px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none;
+            border-radius: 12px; font-size: 0.85rem; font-weight: 700; text-align: center;
+            transition: 0.4s; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .service-card:hover .card-btn { background: #ffa211; color: #000; }
+
+        .ft-social-orange {
+            color: #ffa211; font-size: 1.5rem; transition: 0.3s; text-decoration: none;
+        }
+        .ft-social-orange:hover { transform: translateY(-5px); color: #fff; }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr !important; text-align: center !important; gap: 30px; }
+            .footer-line-box { display: none !important; }
+            .footer-socials { justify-content: center !important; }
+        }
+        .sports-gallery-container {
+            padding: 20px 8%; 
+            max-width: 1200px;
+            margin: 0 auto;   
+        }
+
+        .sports-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); 
+            gap: 15px; 
+            justify-items: center; 
+        }
+
+        .photo-box {
+            width: 100%;
+            aspect-ratio: 1 / 1; 
+            background-color: #161616; 
+            border-radius: 12px; 
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .photo-box:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 162, 17, 0.3); 
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            object-position: center; 
+            transition: transform 0.5s ease;
+        }
+
+        .photo-box:hover img {
+            transform: scale(1.05); 
+        }
+
+        @media (max-width: 380px) {
+            .sports-gallery-grid {
+
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 10px;
+            }
+            .sports-gallery-container {
+                padding: 10px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">HEMEX<span>77</span></a>
+            <a href="index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة</a>
+        </div>
+    </nav>
+
+    <header class="page-hero" data-aos="zoom-in">
+        <h1>منصات <br> <span class="outline-text">وقمم</span></h1>
+    </header>
+
+    <div class="section-header" data-aos="fade-up">
+        <div class="orange-line"></div>
+        <h2>تغطيات لا تُنسى</h2>
+        <p>خلف كل صورة قصة، وفي كل تغطية تجربة فريدة</p>
+    </div>
+
+    <section id="achievements">
+        <div class="cards-container">
+            <div class="service-card" data-aos="fade-up">
+                <div class="img-placeholder img-super-coppa" style="background-image: url('05.png');">
+                    <div class="card-icon" style="position: absolute; bottom: 15px; left: 15px; width: 55px; height: 55px; background: #ffa211; border-radius: 12px; display: flex; align-items: center; justify-content: center; z-index: 10; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                        <img src="OIP-removebg-preview-removebg-preview.png" style="width: 40px; height: 40px; object-fit: contain;">
+                    </div>
+                </div>
+                <h3>تغطية ميدانية حصرية من أرض ملعب السوبر الإيطالي</h3>
+                <a href="https://www.instagram.com/p/DSdIYDjDK2a/" target="_blank" class="card-btn">استعراض التغطية <i class="fas fa-chevron-left"></i></a>
+            </div>
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="img-placeholder img-legends" style="background-image: url('5555.png');">
+                    <div class="card-icon" style="position: absolute; bottom: 15px; left: 15px; width: 55px; height: 55px; background: #ffa211; border-radius: 12px; display: flex; align-items: center; justify-content: center; z-index: 10;">
+                        <img src="OIP-removebg-preview.png" style="width: 35px; height: 35px; object-fit: contain;">
+                    </div>
+                </div>
+                <h3>تغطيات كأس العرب: توثيق اللحظات التاريخية</h3>
+                <a href="https://www.instagram.com/p/DSgNghKjFTE/" target="_blank" class="card-btn">مشاهدة التغطية <i class="fas fa-chevron-left"></i></a>
+            </div>
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="img-placeholder img-exclusive" style="background-image: url('11111.png');">
+                    <div class="card-icon" style="position: absolute; bottom: 15px; left: 15px; width: 55px; height: 55px; background: #ffa211; border-radius: 12px; display: flex; align-items: center; justify-content: center; z-index: 10;">
+                        <img src="34.PNG" style="width: 35px; height: 35px; object-fit: contain;">
+                    </div>
+                </div>
+                <h3>تغطية الميدان من أعالي المدرجات إلى الميدان</h3>
+                <a href="https://www.instagram.com/p/DGdbP9rsaeS/" target="_blank" class="card-btn">مشاهدة التغطية <i class="fas fa-chevron-left"></i></a>
+            </div>
+        </div>
+    </section>
+ 
+    <div class="section-header" data-aos="fade-up" style="margin-top: 80px; margin-bottom: 40px;">
+        <div class="orange-line"></div>
+        <h2>لقاء الرياضيين</h2>
+        <p>توثيق للقاءاتي مع أبرز الشخصيات الرياضية</p>
+    </div>
+    <div class="sports-gallery-container">
+        <div class="sports-gallery-grid">
+            
+            <div class="photo-box" data-aos="fade-up" data-aos-delay="50">
+                <img src="a.jpeg" alt="لقاء رياضي">
+            </div>
+            
+            <div class="photo-box" data-aos="fade-up" data-aos-delay="100">
+                <img src="b.jpeg" alt="لقاء رياضي">
+            </div>
+            
+            <div class="photo-box" data-aos="fade-up" data-aos-delay="150">
+                <img src="path/to/your/sport-photo-3.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up" data-aos-delay="200">
+                <img src="path/to/your/sport-photo-4.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-5.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-6.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-7.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-8.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-9.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-10.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-11.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-12.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-13.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-14.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-15.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-16.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-17.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-18.jpg" alt="لقاء رياضي">
+            </div>
+
+            <div class="photo-box" data-aos="fade-up">
+                <img src="path/to/your/sport-photo-19.jpg" alt="لقاء رياضي">
+            </div>
+
+        </div>
+    </div>
+    
+
+    <div class="section-header" data-aos="fade-up" style="margin-top: 50px;">
+        <div class="orange-line"></div>
+        <h2>هـامات ومـشـاهـيـر</h2>
+        <p>توثيق للقاءاتي مع أبرز الشخصيات والمشاهير</p>
+    </div>
+
+    <section id="stars-section">
+        <div class="cards-container">
+            <div class="service-card" data-aos="fade-up">
+                <div class="img-placeholder" style="background-image: url('2222.png');"></div>
+                <h3>لقاء مع رئيس الاتحاد الاسيوي والسعودي</h3>
+                <a href="https://www.instagram.com/p/DT8Bpy5jJnX/" target="_blank" class="card-btn">مشاهدة اللقاء <i class="fas fa-chevron-left"></i></a>
+            </div>
+            
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="img-placeholder" style="background-image: url('sss.png');"></div>
+                <h3>رئيس الاتحاد السعودي للرياضات الالكترونية</h3>
+                <a href="https://www.instagram.com/p/DRSNCYgDPRq/" target="_blank" class="card-btn">استعراض الصور <i class="fas fa-chevron-left"></i></a>
+            </div>
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="img-placeholder" style="background-image: url('1222.png');"></div>
+                <h3>لقاء مع المدرب الكبير غوارديولا</h3>
+                <a href="https://www.instagram.com/p/DRPar-5jMqy/" target="_blank" class="card-btn">عرض المحتوى <i class="fas fa-chevron-left"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #0a0a0a; padding: 60px 8%; border-top: 1px solid rgba(255,255,255,0.03); position: relative; overflow: hidden; direction: ltr;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; opacity: 0.02; pointer-events: none; font-weight: 900; font-size: 15vw; color: #fff; white-space: nowrap; letter-spacing: 20px;">
+            HEMEX 77
+        </div>
+        <div class="footer-grid" style="max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 80px 1.4fr; align-items: center; position: relative; z-index: 5;">
+            <div style="text-align: left;">
+                <a href="#" style="font-size: 2.5rem; text-decoration: none; color: #fff; font-weight: 900; letter-spacing: -1px;">HEMEX<span style="color: #ffa211; font-weight: 300;">_77</span></a>
+                <p style="color: rgba(255,255,255,0.5); line-height: 1.8; font-size: 1rem; max-width: 400px; margin-top: 20px;">
+                    المنصة الرسمية لصانع المحتوى محمد الظرافي. حيث تلتقي الرياضة بالترفيه.
+                </p>
+            </div>
+            <div class="footer-line-box" style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                <div style="width: 1px; height: 100px; background: linear-gradient(to bottom, transparent, #ffa211, transparent);"></div>
+                <div style="width: 6px; height: 6px; background: #ffa211; border-radius: 50%;"></div>
+                <div style="width: 1px; height: 100px; background: linear-gradient(to top, transparent, #ffa211, transparent);"></div>
+            </div>
+            <div class="footer-socials" style="display: flex; gap: 20px; justify-content: flex-end;">
+                <a href="https://www.tiktok.com/@hemex_7" class="ft-social-orange"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/hemex_77/" class="ft-social-orange"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@hemex" class="ft-social-orange"><i class="fab fa-youtube"></i></a>
+                <a href="https://x.com/hemex_777" class="ft-social-orange"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.snapchat.com/@hemex_7" class="ft-social-orange"><i class="fab fa-snapchat"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div style="padding: 25px; text-align: center; direction: ltr;">
+        <div style="width: 40px; height: 1px; background: #ffa211; margin: 0 auto 20px; opacity: 0.5;"></div>
+        <h2 style="margin: 0; font-size: 1.6rem; font-weight: 900; color: #fff;">SARA <span style="color: #ffa211; font-weight: 300; letter-spacing: 2px;">MOHAMAD</span></h2>
+        <p style="margin: 5px 0; font-size: 0.7rem; color: #666; text-transform: uppercase; letter-spacing: 3px;">Developer & Designer</p>
+        <div style="margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 15px;">
+            <a href="https://www.instagram.com/sara.designer44/" target="_blank" style="color: #fff; font-size: 0.9rem;"><i class="fab fa-instagram"></i></a>
+            <span style="font-size: 0.65rem; color: #444; letter-spacing: 1px;">Proudly made in Gaza</span>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 120, easing: 'ease-out-cubic' });
+    </script>
+</body>
+</html>
